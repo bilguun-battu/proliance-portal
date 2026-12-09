@@ -1,0 +1,40 @@
+# Локал хөгжүүлэлт: docker compose up -d db   (зөвхөн өгөгдлийн сан)
+# Бүтнээр нь: docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: proliance
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-proliance}
+      POSTGRES_DB: proliance_portal
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proliance -d proliance_portal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://proliance:${DB_PASSWORD:-proliance}@db:5432/proliance_portal
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:

@@ -1,0 +1,39 @@
+# Proliance Portal: docker build -t proliance-portal .
+FROM node:22-bookworm-slim AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+FROM node:22-bookworm-slim AS build
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+FROM node:22-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 UPLOAD_DIR=/app/uploads
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+COPY --from=build /app/scripts ./scripts
+COPY --from=build /app/db ./db
+COPY --from=build /app/node_modules/pg ./node_modules/pg
+COPY --from=build /app/node_modules/pg-pool ./node_modules/pg-pool
+COPY --from=build /app/node_modules/pg-protocol ./node_modules/pg-protocol
+COPY --from=build /app/node_modules/pg-types ./node_modules/pg-types
+COPY --from=build /app/node_modules/pg-connection-string ./node_modules/pg-connection-string
+COPY --from=build /app/node_modules/pgpass ./node_modules/pgpass
+COPY --from=build /app/node_modules/pg-int8 ./node_modules/pg-int8
+COPY --from=build /app/node_modules/postgres-array ./node_modules/postgres-array
+COPY --from=build /app/node_modules/postgres-bytea ./node_modules/postgres-bytea
+COPY --from=build /app/node_modules/postgres-date ./node_modules/postgres-date
+COPY --from=build /app/node_modules/postgres-interval ./node_modules/postgres-interval
+COPY --from=build /app/node_modules/split2 ./node_modules/split2
+COPY --from=build /app/node_modules/xtend ./node_modules/xtend
+RUN mkdir -p /app/uploads && chown -R node:node /app/uploads
+USER node
+EXPOSE 3000
+VOLUME ["/app/uploads"]
+CMD ["sh", "-c", "node scripts/wait-db.mjs && node scripts/migrate.mjs && node server.js"]

@@ -1,0 +1,27 @@
+/* Proliance брэнд: Gilroy фонт, үндсэн өнгө #1F3855 (лого). Брэндийн гарын авлагын бусад өнгийг нэмж баталгаажуулна. */
+@font-face { font-family: 'Gilroy'; font-weight: 100; src: url('/fonts/GILROY-THIN.TTF') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Gilroy'; font-weight: 200; src: url('/fonts/GILROY-ULTRALIGHT.TTF') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Gilroy'; font-weight: 300; src: url('/fonts/GILROY-LIGHT.TTF') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Gilroy'; font-weight: 500; src: url('/fonts/GILROY-MEDIUM.TTF') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Gilroy'; font-weight: 600; src: url('/fonts/GILROY-SEMIBOLD.TTF') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Gilroy'; font-weight: 700; src: url('/fonts/GILROY-BOLD.TTF') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Gilroy'; font-weight: 800; src: url('/fonts/GILROY-EXTRABOLD.TTF') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Gilroy'; font-weight: 900; src: url('/fonts/GILROY-HEAVY.TTF') format('truetype'); font-display: swap; }
+
+:root {
+  --brand: #1f3855;
+  --bg: #ffffff;
+  --fg: #14202e;
+  --muted: #5b6b7c;
+  --border: #dde3ea;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Gilroy', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+}
+a { color: var(--brand); }

@@ -1,0 +1,22 @@
+{
+  "app.name": "Proliance",
+  "app.tagline": "Medical equipment, training and service portal",
+  "nav.home": "Home",
+  "nav.login": "Sign in",
+  "nav.logout": "Sign out",
+  "common.save": "Save",
+  "common.cancel": "Cancel",
+  "common.delete": "Delete",
+  "common.search": "Search",
+  "common.loading": "Loading…",
+  "common.error": "Something went wrong. Please try again.",
+  "common.forbidden": "You do not have access to this page.",
+  "role.ADMIN": "Administrator",
+  "role.TRAINING_ADMIN": "Training administrator",
+  "role.TRAINER": "Trainer / engineer",
+  "role.COORDINATOR": "Organization coordinator",
+  "role.LEARNER": "Learner",
+  "role.BRAND_OWNER": "Brand owner",
+  "role.STAFF": "Staff",
+  "home.welcome": "Welcome, {name}"
+}

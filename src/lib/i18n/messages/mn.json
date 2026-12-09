@@ -1,0 +1,22 @@
+{
+  "app.name": "Proliance",
+  "app.tagline": "Эмнэлгийн тоног төхөөрөмж, сургалт, үйлчилгээний нэгдсэн портал",
+  "nav.home": "Нүүр",
+  "nav.login": "Нэвтрэх",
+  "nav.logout": "Гарах",
+  "common.save": "Хадгалах",
+  "common.cancel": "Болих",
+  "common.delete": "Устгах",
+  "common.search": "Хайх",
+  "common.loading": "Ачаалж байна…",
+  "common.error": "Алдаа гарлаа. Дахин оролдоно уу.",
+  "common.forbidden": "Танд энэ хуудсыг үзэх эрх байхгүй.",
+  "role.ADMIN": "Админ",
+  "role.TRAINING_ADMIN": "Сургалтын админ",
+  "role.TRAINER": "Сургагч, инженер",
+  "role.COORDINATOR": "Байгууллагын хариуцагч",
+  "role.LEARNER": "Суралцагч",
+  "role.BRAND_OWNER": "Брэнд эзэмшигч",
+  "role.STAFF": "Дотоод ажилтан",
+  "home.welcome": "Тавтай морил, {name}"
+}
