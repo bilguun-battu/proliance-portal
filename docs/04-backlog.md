@@ -7,7 +7,7 @@
 
 ## 0. Эхлүүлэлт (repo)
 - [x] Стек, lint, тест, Docker (LMS repo-той нийцүүлэх)
-- [ ] Repo: GitHub-д эхний push (`github.com/bilguun-battu/proliance-portal`, Git суулгасны дараа)
+- [x] Repo: GitHub-д эхний push (`github.com/bilguun-battu/proliance-portal`, 2026-12-09)
 - [x] Локал шалгалт: `npm run check` (lint + typecheck + тест + build) ногоон (2026-12-09). GitHub Actions одоохондоо ашиглахгүй (минутын хязгаар); CI-г хэрэглэгч зөвшөөрсний дараа нэмнэ
 - [x] Эрх, байгууллагын хүрээний загвар, эрхийн тестийн суурь
 - [x] i18n суурь (mn үндсэн, en вэбсайтад; порталын en сонголт)

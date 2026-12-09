@@ -18,7 +18,7 @@
 
 ## Шийдэгдээгүй
 1. (шийдэгдсэн, дээрхийг үз)
-2. Git суугаагүй. GitHub repo `https://github.com/bilguun-battu/proliance-portal.git` үүссэн, хоосон; эхний push хүлээгдэж байна. Хэрэглэгч GitHub дээр ажиллуулахаар шийдсэн тул эхлээд repo үүсгэж, локал хавтсыг push хийх хэрэгтэй (доорх «GitHub дээр ажиллах нөхцөл»). Локал git: `winget install --id Git.Git -e --source winget`, апп-аа дахин нээнэ; pre-commit hook (`npm run check`) сонголт.
+2. (шийдэгдсэн) Git суусан, `main` нь `https://github.com/bilguun-battu/proliance-portal.git`-д push хийгдсэн (2026-12-09). Хэрэглэгч локалаар ажиллуулдаггүй, цаашдын ажил cloud session-д, deploy Coolify-оор. Хэрэглэгч GitHub дээр ажиллуулахаар шийдсэн тул эхлээд repo үүсгэж, локал хавтсыг push хийх хэрэгтэй (доорх «GitHub дээр ажиллах нөхцөл»). Локал git: `winget install --id Git.Git -e --source winget`, апп-аа дахин нээнэ; pre-commit hook (`npm run check`) сонголт.
 3. ERP-ийн хөгжүүлэгчийн хариулт (OpenAPI, `lib/erp` интерфейс, mock ERP үүнээс хойш).
 4. 1-р сарын эхэнд: сервер, SMTP/SMS нийлүүлэгч, 2 шатлалт (имэйл код эсвэл TOTP).
 
