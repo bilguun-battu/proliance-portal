@@ -32,8 +32,9 @@ COPY --from=build /app/node_modules/postgres-date ./node_modules/postgres-date
 COPY --from=build /app/node_modules/postgres-interval ./node_modules/postgres-interval
 COPY --from=build /app/node_modules/split2 ./node_modules/split2
 COPY --from=build /app/node_modules/xtend ./node_modules/xtend
+COPY --from=build /app/node_modules/bcryptjs ./node_modules/bcryptjs
 RUN mkdir -p /app/uploads && chown -R node:node /app/uploads
 USER node
 EXPOSE 3000
 VOLUME ["/app/uploads"]
-CMD ["sh", "-c", "node scripts/wait-db.mjs && node scripts/migrate.mjs && node server.js"]
+CMD ["sh", "-c", "node scripts/wait-db.mjs && node scripts/migrate.mjs && (node scripts/seed.mjs || echo Seed-algasagdlaa) && node server.js"]
