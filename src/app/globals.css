@@ -25,3 +25,92 @@ body {
   line-height: 1.5;
 }
 a { color: var(--brand); }
+
+/* ===== Загварын суурь (design tokens). Вэбсайт ба портал хоёр нэг токен ашиглана. =====
+   Брэндийн гарын авлагаас баталгаатай өнгө: үндсэн #1F3855, туслах #FFFCF2, завсрын #808080.
+   Акцент өнгө (товч, холбоос) Proliance-ээс баталгаажаагүй тул түр үндсэн өнгийг ашиглав. */
+:root {
+  --brand-strong: #162a40;
+  --surface-soft: #fffcf2;
+  --surface-muted: #f3f5f8;
+  --on-brand: #ffffff;
+  --gray: #808080;
+  --radius: 8px;
+  --container: 1160px;
+  --gap: 24px;
+  --focus: #1f3855;
+  --tap: 44px;
+}
+h1, h2, h3 { line-height: 1.2; color: var(--brand); margin: 0 0 12px; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--brand); color: var(--on-brand); padding: 12px 16px; z-index: 100; }
+.skip-link:focus { left: 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 20px; border-radius: var(--radius); font-weight: 600; text-decoration: none; border: 2px solid var(--brand); cursor: pointer; }
+.btn--primary { background: var(--brand); color: var(--on-brand); }
+.btn--primary:hover { background: var(--brand-strong); }
+.btn--secondary { background: transparent; color: var(--brand); }
+.btn--secondary:hover { background: var(--surface-muted); }
+.section--brand .btn--secondary { color: var(--on-brand); border-color: var(--on-brand); }
+.section--brand .btn--secondary:hover { background: rgba(255,255,255,.12); }
+
+.site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); }
+.site-header__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); min-height: 72px; flex-wrap: wrap; }
+.site-header__logo { display: flex; align-items: center; min-height: var(--tap); }
+.site-nav a { color: var(--fg); text-decoration: none; font-weight: 600; padding: 10px 8px; display: inline-block; min-height: var(--tap); }
+.site-nav a:hover { color: var(--brand); text-decoration: underline; }
+.site-nav--desktop { display: none; gap: 0; }
+.site-header__actions { display: none; align-items: center; gap: 12px; }
+.site-menu { margin-left: auto; }
+.site-menu summary { min-height: var(--tap); display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--brand); border-radius: var(--radius); font-weight: 600; cursor: pointer; list-style: none; }
+.site-menu summary::-webkit-details-marker { display: none; }
+.site-nav--mobile { display: flex; flex-direction: column; width: 100%; padding: 8px 0 16px; }
+.site-menu[open] { width: 100%; }
+.lang-switch { display: inline-flex; gap: 4px; }
+.lang-switch a { min-width: var(--tap); min-height: var(--tap); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 600; border-radius: var(--radius); }
+.lang-switch a[aria-current='true'] { background: var(--brand); color: var(--on-brand); }
+@media (min-width: 1360px) {
+  .site-nav--desktop { display: flex; }
+  .site-header__actions { display: flex; }
+  .site-menu { display: none; }
+}
+
+.hero { background: var(--surface-soft); padding: 72px 0; border-bottom: 1px solid var(--border); }
+.hero__lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.section { padding: 56px 0; }
+.section--soft { background: var(--surface-muted); }
+.section--brand { background: var(--brand); color: var(--on-brand); }
+.section--brand h2 { color: var(--on-brand); }
+.section__lead { color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+.section--brand .section__lead { color: #dbe3ec; }
+.section__sub { margin-top: 32px; }
+.page-header { background: var(--surface-soft); padding: 48px 0 32px; border-bottom: 1px solid var(--border); }
+.page-header__lead { color: var(--muted); font-size: 1.1rem; margin: 0; max-width: 640px; }
+.page-body { padding-top: 40px; padding-bottom: 64px; }
+.grid { display: grid; gap: var(--gap); margin-bottom: var(--gap); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card { display: block; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; background: #fff; color: var(--fg); text-decoration: none; min-height: 120px; }
+.card--link:hover { border-color: var(--brand); box-shadow: 0 2px 10px rgba(31,56,85,.12); }
+.card__title { margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 32px 64px; margin: 0; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dt { color: var(--muted); }
+.stats dd { margin: 0; font-size: 2.4rem; font-weight: 800; color: var(--brand); }
+.placeholder { border: 2px dashed var(--border); border-radius: var(--radius); padding: 32px; color: var(--muted); background: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.chips li { border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; background: #fff; }
+
+.site-footer { background: var(--brand); color: var(--on-brand); margin-top: 0; }
+.site-footer a { color: var(--on-brand); }
+.site-footer h2 { color: var(--on-brand); font-size: 1.05rem; }
+.site-footer__grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); padding-top: 48px; padding-bottom: 32px; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li a { display: inline-block; padding: 6px 0; }
+.site-footer address { font-style: normal; }
+.site-footer__logo { filter: brightness(0) invert(1); }
+.site-footer__legal { border-top: 1px solid rgba(255,255,255,.2); padding-top: 16px; padding-bottom: 24px; font-size: .9rem; color: #dbe3ec; }
