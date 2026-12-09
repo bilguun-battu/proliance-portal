@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n';
 
 // Локалийн угтваргүй хандалтыг /mn руу (эсвэл cookie-д хадгалсан хэл рүү) шилжүүлнэ.
 // Портал, API, статик файлыг хөндөхгүй.
-const SKIP = /^\/(_next|api|portal|brand|fonts|favicon\.ico|robots\.txt|sitemap\.xml)(\/|$)|\.[a-z0-9]+$/i;
+const SKIP = /^\/(_next|api|portal|login|forgot-password|set-password|brand|fonts|favicon\.ico|robots\.txt|sitemap\.xml)(\/|$)|\.[a-z0-9]+$/i;
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

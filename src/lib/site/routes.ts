@@ -23,4 +23,4 @@ export const categoryKey = (c: ProductCategory) => `catalog.category.${c}` as Me
 export const path = (locale: Locale, p = '') => `/${locale}${p === '/' ? '' : p}`;
 
 // Порталын нэвтрэх хуудас. Нэвтрэлтийн ажил (тусдаа thread) энэ замыг үүсгэнэ.
-export const PORTAL_LOGIN_PATH = '/portal/login';
+export const PORTAL_LOGIN_PATH = '/login';
