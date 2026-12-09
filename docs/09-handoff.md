@@ -41,3 +41,11 @@ Build ногоон болсны дараа:
 - GitHub Actions ашиглахгүй. Шалгалт `npm run check`.
 - Эрхийн шалгалт сервер талд, query бүрт `scope.ts`-ээр (байгууллага, брэнд). Хүрээ тодорхойгүй бол `FALSE`.
 - Харилцагчид харагдах текстэд AI, Claude-ийн тухай дурдахгүй.
+
+## Нэвтрэлт (2026-12-09)
+- `src/modules/platform/auth/`: `service.ts` (authenticate, issueToken, requestReset, setPasswordWithToken: DB холболтыг параметрээр авна, `server-only`-гүй тул бодит PostgreSQL дээр тестлэгдэнэ), `password.ts`, `lockout.ts`, `tokens.ts`, `access.ts` (эрх → цэсний хэсэг), `actions.ts` (server action), `session.ts` (JWT cookie).
+- Эрх 7 (`roles.ts`): саналын 5 (ADMIN, TRAINING_ADMIN, TRAINER, COORDINATOR, LEARNER) + BRAND_OWNER (3-р үе) + STAFF. Хүрээ `scope.ts` өөрчлөгдөөгүй.
+- Migration `0002_auth.sql`: `users.external_id` + `auth_provider` (SSO/OIDC-д бэлтгэл, ашиглагдахгүй), `orgs.external_id`, хаалтын талбарууд, токен хэшээр. COORDINATOR/LEARNER байгууллагагүй, BRAND_OWNER брэндгүй бүртгэгдэхгүй (CHECK, `NOT VALID`: хуучин мөрийг шалгахгүй).
+- Seed: `npm run db:seed` (ADMIN_EMAIL/ADMIN_PASSWORD; админ байвал юу ч хийхгүй). Docker эхлэхэд автоматаар ажиллана.
+- DB-тэй тест: `TEST_DATABASE_URL=… npm test` (**тэр сан дахь users, orgs, activity_log-ийг устгана**, зөвхөн хоосон туршилтын сан). Тохируулаагүй бол 9 тест алгасагдана.
+- Хийгдээгүй: админы 2 шатлалт баталгаажуулалт, SMTP (одоо dev дээр холбоосыг лог руу бичнэ, production-д илгээхгүй), IP-аар хязгаарлалт, хэрэглэгч урих/удирдах UI.
