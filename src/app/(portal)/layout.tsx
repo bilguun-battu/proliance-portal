@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import './globals.css';
+import '../globals.css';
 import { translate } from '@/lib/i18n';
 
 export const metadata: Metadata = {
