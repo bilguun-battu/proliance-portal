@@ -1,0 +1,51 @@
+# Coolify (Contabo VPS) туршилтын орчин. Coolify: New Resource → Docker Compose → энэ файлыг сонгоно.
+# Порт гаргахгүй (ports байхгүй): Coolify-ийн Traefik прокси домэйн + HTTPS-ийг өгнө.
+# Нууц утгыг репод бичихгүй: Coolify-ийн Environment Variables хэсэгт оруулна (docs/10-coolify-staging.md).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: proliance
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD заавал}
+      POSTGRES_DB: proliance_portal
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proliance -d proliance_portal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://proliance:${DB_PASSWORD}@db:5432/proliance_portal
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET заавал}
+      APP_URL: ${APP_URL:?APP_URL заавал}
+      CRON_SECRET: ${CRON_SECRET:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      APP_TZ: ${APP_TZ:-Asia/Ulaanbaatar}
+      SERVER_ACTIONS_ORIGINS: ${SERVER_ACTIONS_ORIGINS:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      SMS_API_URL: ${SMS_API_URL:-}
+      SMS_API_KEY: ${SMS_API_KEY:-}
+      UPLOAD_DIR: /app/uploads
+    expose:
+      - "3000"
+    volumes:
+      - uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:
