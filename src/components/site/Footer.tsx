@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { translate, type Locale } from '@/lib/i18n';
 import { MAIN_NAV, navKey, path } from '@/lib/site/routes';
 import { Container } from '@/components/ui';
-import { CONTACT } from '@/lib/site/contact';
+import { CONTACT, SOCIAL } from '@/lib/site/contact';
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = (k: Parameters<typeof translate>[1], v?: Record<string, string | number>) => translate(locale, k, v);
@@ -27,6 +27,11 @@ export function Footer({ locale }: { locale: Locale }) {
           <p><a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phone}</a></p>
           <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
           <p>{t('footer.address')}</p>
+          <p>
+            {SOCIAL.map((x, i) => (
+              <span key={x.key}>{i > 0 && ' · '}<a href={x.href} target="_blank" rel="noopener noreferrer">{x.label}</a></span>
+            ))}
+          </p>
         </address>
       </Container>
       <Container className="site-footer__legal">
