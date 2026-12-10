@@ -114,3 +114,30 @@ h3 { font-size: 1.15rem; font-weight: 600; }
 .site-footer address { font-style: normal; }
 .site-footer__logo { filter: brightness(0) invert(1); }
 .site-footer__legal { border-top: 1px solid rgba(255,255,255,.2); padding-top: 16px; padding-bottom: 24px; font-size: .9rem; color: #dbe3ec; }
+
+/* Агуулгын хэсгүүд: мэдээ, түнш брэнд, түүх, ажлын байр */
+.news-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0 0 var(--gap); padding: 0; list-style: none; }
+.news-card { display: block; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; color: var(--fg); text-decoration: none; overflow: hidden; height: 100%; }
+.news-card:hover { border-color: var(--brand); box-shadow: 0 2px 10px rgba(31,56,85,.12); }
+.news-card__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface-muted); }
+.news-card__body { padding: 16px 20px 20px; }
+.news-card__meta { color: var(--muted); font-size: .9rem; margin: 0 0 6px; }
+.news-card__title { margin: 0; font-size: 1.1rem; }
+.article { max-width: 760px; }
+.article__meta { color: var(--muted); }
+.article p { line-height: 1.7; }
+.article__img { display: block; width: 100%; height: auto; border-radius: var(--radius); margin: 24px 0; }
+.article__note { color: var(--muted); font-size: .9rem; }
+.logos { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); list-style: none; padding: 0; margin: 0; }
+.logos li { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 20px; min-height: 100px; }
+.logos img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+.gallery { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0 0 32px; }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.prose p { line-height: 1.7; max-width: 760px; }
+.timeline { list-style: none; padding: 0; margin: 0; max-width: 760px; }
+.timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.timeline__year { font-weight: 800; color: var(--brand); }
+.jobs { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: var(--gap); }
+.jobs li { border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.jobs h3 { margin: 0 0 4px; }
+.jobs p { margin: 0; color: var(--muted); }

@@ -113,5 +113,15 @@
   "section.organization": "Байгууллагын удирдлага",
   "section.learning": "Миний сургалт",
   "section.brand": "Брэндийн хэсэг",
-  "section.internal": "Дотоод ажилтны хэсэг"
+  "section.internal": "Дотоод ажилтны хэсэг",
+  "news.readMore": "Дэлгэрэнгүй",
+  "news.back": "Бүх мэдээ рүү буцах",
+  "news.all": "Бүх мэдээ",
+  "news.mnOnly": "Мэдээний агуулга одоогоор зөвхөн монгол хэлээр байна.",
+  "about.mission": "Алсын хараа, эрхэм зорилго, үнэт зүйл",
+  "about.history": "Түүхэн замнал",
+  "careers.apply": "Zangia.mn дээр харах",
+  "careers.salary": "Цалин: {amount} ₮",
+  "careers.note": "Нээлттэй ажлын байрны мэдээлэл Zangia.mn дээр шинэчлэгддэг.",
+  "partners.lead": "Албан ёсны дистрибьютерийн гэрээний дагуу нийлүүлдэг үйлдвэрлэгчид."
 }
