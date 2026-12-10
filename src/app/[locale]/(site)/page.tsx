@@ -2,6 +2,9 @@ import { notFound } from 'next/navigation';
 import { isLocale, translate } from '@/lib/i18n';
 import { PORTAL_LOGIN_PATH, PRODUCT_CATEGORIES, categoryKey, path } from '@/lib/site/routes';
 import { ButtonLink, Card, Container, Placeholder, Section } from '@/components/ui';
+import { NEWS } from '@/content/site-data';
+import { NewsGrid } from '@/components/site/NewsCard';
+import { PartnerLogos } from '@/components/site/PartnerLogos';
 
 // Нүүр хуудас: docs/05-website.md-ийн бүтцийн араг ясыг дагана. Бодит зураг, онцлох бүтээгдэхүүн, мэдээг дараа нь холбоно.
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -46,11 +49,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </Section>
 
       <Section title={t('home.brands.title')} tone="soft">
-        <Placeholder>{t('site.comingSoon')}</Placeholder>
+        <PartnerLogos />
       </Section>
 
       <Section title={t('home.news.title')}>
-        <Placeholder>{t('site.comingSoon')}</Placeholder>
+        <NewsGrid items={NEWS.slice(0, 3)} locale={locale} />
+        <ButtonLink href={path(locale, '/news')} variant="secondary">{t('news.all')}</ButtonLink>
         <h3 className="section__sub">{t('home.awards.title')}</h3>
         <ul className="chips">
           {(['awards.iso', 'awards.taxpayer', 'awards.importer', 'awards.tech'] as const).map((k) => (

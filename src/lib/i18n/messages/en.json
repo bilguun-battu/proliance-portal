@@ -113,5 +113,15 @@
   "section.organization": "Organization management",
   "section.learning": "My training",
   "section.brand": "Brand area",
-  "section.internal": "Internal staff area"
+  "section.internal": "Internal staff area",
+  "news.readMore": "Read more",
+  "news.back": "Back to all news",
+  "news.all": "All news",
+  "news.mnOnly": "News articles are currently available in Mongolian only.",
+  "about.mission": "Vision, mission and values",
+  "about.history": "Our history",
+  "careers.apply": "View on Zangia.mn",
+  "careers.salary": "Salary: {amount} MNT",
+  "careers.note": "Open positions are kept up to date on Zangia.mn.",
+  "partners.lead": "Manufacturers we supply under official distribution agreements."
 }
